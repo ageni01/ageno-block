@@ -2,9 +2,10 @@
 import { computed, onMounted, ref } from "vue";
 import { withBase } from "vuepress/client";
 
+const props = defineProps({ mac: Boolean });
 const rules = ref([]);
 const failed = ref(false);
-const processName = ref("chrome.exe");
+const processName = ref(props.mac ? "Google Chrome" : "chrome.exe");
 const protocol = ref("TCP");
 const domain = ref("x.com");
 const selected = ref("落地节点");
@@ -12,7 +13,7 @@ const samples = ["x.com", "www.youtube.com", "apple.com", "discord.com", "exampl
 
 onMounted(async () => {
   try {
-    const res = await fetch(withBase("/assets/windows-network/windows-677.yaml"));
+    const res = await fetch(withBase(props.mac ? "/assets/mac-network/mac-677.yaml" : "/assets/windows-network/windows-677.yaml"));
     if (!res.ok) throw new Error();
     // The exported rules file uses one JSON-quoted scalar per line.
     const lines = (await res.text()).split(/\r?\n/).filter(line => line.startsWith("  - "));
@@ -29,7 +30,7 @@ const result = computed(() => {
   const host = domain.value.trim().toLowerCase().replace(/[.]$/, "");
   if (!/^[a-z0-9.-]+[.][a-z]{2,}$/.test(host) || host.includes(".."))
     return ["输入域名试试", "只填英文域名，如 x.com，不带协议、路径或端口。"];
-  const path = "C:\\Apps\\" + processName.value;
+  const path = props.mac ? `/Applications/${processName.value}.app/Contents/MacOS/${processName.value}` : "C:\\Apps\\" + processName.value;
   for (const [i, rule] of rules.value.entries()) {
     const [kind, value, policy] = rule.split(",");
     const hit =
@@ -55,9 +56,9 @@ const result = computed(() => {
   <div class="route-lab">
     <div class="fields">
       <label>发起程序<select v-model="processName">
-        <option value="chrome.exe">Chrome</option>
-        <option value="Weixin.exe">微信主进程</option>
-        <option value="QQ.exe">QQ 主进程</option>
+        <option :value="mac ? 'Google Chrome' : 'chrome.exe'">Chrome</option>
+        <option :value="mac ? 'WeChat' : 'Weixin.exe'">微信主进程</option>
+        <option :value="mac ? 'QQ' : 'QQ.exe'">QQ 主进程</option>
       </select></label>
       <label>传输协议<select v-model="protocol"><option>TCP</option><option>UDP</option></select></label>
       <label>目标域名<input v-model="domain" type="text" spellcheck="false" autocomplete="off"></label>
