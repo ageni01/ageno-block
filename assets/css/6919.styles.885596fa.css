@@ -1,0 +1,24 @@
+
+.route-lab[data-v-30ded674] { padding: 1.2rem; border: 1px solid #87999b66; border-radius: 14px; margin: 1rem 0;
+}
+.fields[data-v-30ded674] { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(14rem,100%),1fr)); gap: .8rem;
+}
+label[data-v-30ded674] { display: grid; gap: .3rem; min-width: 0; font-size: .9rem;
+}
+input[data-v-30ded674], select[data-v-30ded674], button[data-v-30ded674] { border: 1px solid #84959999; border-radius: 7px; padding: .5rem; font: inherit; color: inherit; background: transparent; min-width: 0;
+}
+select[data-v-30ded674] { color-scheme: light dark;
+}
+option[data-v-30ded674] { background: Canvas; color: CanvasText;
+}
+.samples[data-v-30ded674] { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0;
+}
+button[data-v-30ded674] { cursor: pointer; font-size: .85rem;
+}
+button[data-v-30ded674]:hover, output[data-v-30ded674] { background: #27a38919;
+}
+output[data-v-30ded674] { display: grid; gap: .6rem; padding: 1rem; border-left: 3px solid #24a389; overflow-wrap: anywhere;
+}
+output code[data-v-30ded674] { white-space: normal;
+}
+
